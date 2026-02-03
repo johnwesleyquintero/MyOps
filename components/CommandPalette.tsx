@@ -55,13 +55,15 @@ export const CommandPalette: React.FC = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  if (isOpen !== prevIsOpen) {
-    setPrevIsOpen(isOpen);
-    if (isOpen) {
-      setQuery("");
-      setSelectedIndex(0);
+  useEffect(() => {
+    if (isOpen !== prevIsOpen) {
+      setPrevIsOpen(isOpen);
+      if (isOpen) {
+        setQuery("");
+        setSelectedIndex(0);
+      }
     }
-  }
+  }, [isOpen, prevIsOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -252,10 +254,12 @@ export const CommandPalette: React.FC = () => {
     return () => window.removeEventListener("keydown", handleKey);
   }, [isOpen, filteredCommands, selectedIndex, onClose]);
 
-  if (filteredCommands.length !== prevFilteredLength) {
-    setPrevFilteredLength(filteredCommands.length);
-    setSelectedIndex(0);
-  }
+  useEffect(() => {
+    if (filteredCommands.length !== prevFilteredLength) {
+      setPrevFilteredLength(filteredCommands.length);
+      setSelectedIndex(0);
+    }
+  }, [filteredCommands.length, prevFilteredLength]);
 
   useEffect(() => {
     if (listRef.current) {

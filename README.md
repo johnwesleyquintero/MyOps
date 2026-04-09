@@ -94,7 +94,7 @@ Follow these steps to get MyOps running in your sheet:
    - `Deploy → Manage Deployments` → pencil icon → **New Version** → **Deploy**.
 
 5. **Copy Web App URL**
-   - Ensure it hasn’t changed (usually stable if editing existing deployment).
+   - Ensure it hasn’t changed (usually stable if editing an existing deployment).
 
 > ✅ **Tip:** After deployment, check the modal in MyOps for additional setup instructions.
 
@@ -105,6 +105,17 @@ Follow these steps to get MyOps running in your sheet:
 - Google Apps Script quotas exist; massive task volumes may pause execution temporarily.
 - For very large projects, split across multiple sheets.
 - Offline-first + optimistic UI ensures reliable sync even with intermittent connections.
+
+## 📌 What MyOps Does (Simple Explanation)
+
+MyOps helps you automatically:
+
+- Capture form submissions (Webflow, Zapier, etc.)
+- Save them into Google Sheets (structured database)
+- Send instant Slack notifications
+- Optionally trigger other automations via webhooks
+
+👉 Instead of manual logging or copying data, everything runs automatically in the background.
 
 ---
 
